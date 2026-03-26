@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Ledger - Calculation History &amp; Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f7f9fb",
+              "inverse-primary": "#b1c5ff",
+              "inverse-surface": "#2d3133",
+              "on-secondary-fixed-variant": "#304a55",
+              "primary": "#001641",
+              "surface-dim": "#d8dadc",
+              "surface-tint": "#405c9f",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#00a4b9",
+              "on-error": "#ffffff",
+              "secondary-fixed": "#cbe7f5",
+              "on-tertiary-fixed-variant": "#004e59",
+              "outline-variant": "#c4c6d2",
+              "inverse-on-surface": "#eff1f3",
+              "secondary-container": "#cbe7f5",
+              "on-primary-fixed": "#001947",
+              "outline": "#747781",
+              "background": "#f7f9fb",
+              "surface-container-low": "#f2f4f6",
+              "on-tertiary": "#ffffff",
+              "tertiary-fixed": "#a1efff",
+              "tertiary": "#001c21",
+              "primary-fixed-dim": "#b1c5ff",
+              "on-primary-container": "#7793da",
+              "error-container": "#ffdad6",
+              "surface-container-highest": "#e0e3e5",
+              "on-surface-variant": "#444650",
+              "tertiary-fixed-dim": "#44d8f1",
+              "secondary": "#48626e",
+              "surface-container": "#eceef0",
+              "on-secondary-container": "#4e6874",
+              "on-surface": "#191c1e",
+              "tertiary-container": "#00333b",
+              "secondary-fixed-dim": "#afcbd8",
+              "surface-variant": "#e0e3e5",
+              "on-primary-fixed-variant": "#264486",
+              "on-background": "#191c1e",
+              "primary-fixed": "#dae2ff",
+              "on-secondary-fixed": "#021f29",
+              "primary-container": "#00296b",
+              "on-error-container": "#93000a",
+              "error": "#ba1a1a",
+              "on-secondary": "#ffffff",
+              "surface-container-high": "#e6e8ea",
+              "on-tertiary-fixed": "#001f25",
+              "surface": "#f7f9fb",
+              "surface-container-lowest": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-manrope { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-slate-50 dark:bg-slate-900 flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-blue-900 dark:text-blue-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-lg active:scale-95 duration-100">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-manrope text-lg tracking-tight font-bold text-blue-900 dark:text-blue-200">Architectural Ledger</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-blue-900 dark:text-blue-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-lg active:scale-95 duration-100">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 pb-32">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Left Column: History (The Ledger) -->
+<section class="lg:col-span-7 space-y-8">
+<div class="flex items-baseline justify-between">
+<h2 class="font-manrope text-3xl font-extrabold tracking-tighter text-primary">Calculation History</h2>
+<span class="font-label text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Q3 FY2024</span>
+</div>
+<!-- History Items: No-Line Tonal Shifts -->
+<div class="space-y-4">
+<!-- Item 1 -->
+<div class="bg-surface-container-low p-6 transition-all duration-300 hover:bg-surface-container-high group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-1">Fixed Income</p>
+<h3 class="font-manrope text-xl font-bold text-primary">Bond YTM Calculation</h3>
+</div>
+<span class="text-xs text-secondary font-medium">14:22 PM</span>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-6">
+<div class="border-l-2 border-outline-variant/30 pl-3">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Face Value</p>
+<p class="font-manrope font-bold text-on-surface">$1,000.00</p>
+</div>
+<div class="border-l-2 border-outline-variant/30 pl-3">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Coupon</p>
+<p class="font-manrope font-bold text-on-surface">4.5%</p>
+</div>
+<div class="border-l-2 border-outline-variant/30 pl-3">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Price</p>
+<p class="font-manrope font-bold text-on-surface">$982.40</p>
+</div>
+</div>
+<div class="bg-primary-container p-4 flex items-center justify-between">
+<span class="text-primary-fixed text-xs font-bold uppercase tracking-widest">Yield to Maturity</span>
+<span class="text-primary-fixed font-manrope text-2xl font-black">4.72%</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="bg-surface-container-low p-6 transition-all duration-300 hover:bg-surface-container-high group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-1">Financial Statement Analysis</p>
+<h3 class="font-manrope text-xl font-bold text-primary">LIFO to FIFO Conversion</h3>
+</div>
+<span class="text-xs text-secondary font-medium">Yesterday</span>
+</div>
+<div class="grid grid-cols-3 gap-4 mb-6">
+<div class="border-l-2 border-outline-variant/30 pl-3">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">LIFO Reserve</p>
+<p class="font-manrope font-bold text-on-surface">$2.4M</p>
+</div>
+<div class="border-l-2 border-outline-variant/30 pl-3">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Tax Rate</p>
+<p class="font-manrope font-bold text-on-surface">21%</p>
+</div>
+</div>
+<div class="bg-primary-container p-4 flex items-center justify-between">
+<span class="text-primary-fixed text-xs font-bold uppercase tracking-widest">Adjusted Net Income</span>
+<span class="text-primary-fixed font-manrope text-2xl font-black">+$1.89M</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="bg-surface-container-low p-6 transition-all duration-300 hover:bg-surface-container-high group opacity-70">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.2em] text-on-surface-variant mb-1">Quantitative Methods</p>
+<h3 class="font-manrope text-xl font-bold text-primary">Standard Deviation (Sample)</h3>
+</div>
+<span class="text-xs text-secondary font-medium">Oct 12</span>
+</div>
+<div class="bg-surface-container-highest/50 p-4 flex items-center justify-between">
+<span class="text-primary text-xs font-bold uppercase tracking-widest">Result</span>
+<span class="text-primary font-manrope text-2xl font-black">12.4%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Column: Library (Searchable Categorized List) -->
+<section class="lg:col-span-5 space-y-8">
+<div class="flex items-baseline justify-between">
+<h2 class="font-manrope text-3xl font-extrabold tracking-tighter text-primary">Formula Library</h2>
+</div>
+<!-- Search Interface -->
+<div class="relative group">
+<div class="absolute inset-y-0 left-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline text-lg">search</span>
+</div>
+<input class="w-full bg-surface-container-high border-none border-b-2 border-outline focus:border-primary focus:ring-0 pl-12 pr-4 py-4 font-headline font-medium text-on-surface placeholder:text-on-surface-variant transition-all" placeholder="Search formulas, concepts, or LOS..." type="text"/>
+</div>
+<!-- Categorized Library -->
+<div class="space-y-6">
+<!-- Category: Quantitative Methods -->
+<div>
+<h4 class="font-label text-[10px] font-black uppercase tracking-[0.3em] text-on-surface-variant mb-3 px-2">Quantitative Methods</h4>
+<div class="space-y-1">
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Time Value of Money (TVM)</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Probability Distributions</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Hypothesis Testing</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+</div>
+</div>
+<!-- Category: Fixed Income -->
+<div>
+<h4 class="font-label text-[10px] font-black uppercase tracking-[0.3em] text-on-surface-variant mb-3 px-2">Fixed Income</h4>
+<div class="space-y-1">
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Duration &amp; Convexity</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Credit Analysis Models</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+</div>
+</div>
+<!-- Category: FSA -->
+<div>
+<h4 class="font-label text-[10px] font-black uppercase tracking-[0.3em] text-on-surface-variant mb-3 px-2">Financial Statement Analysis</h4>
+<div class="space-y-1">
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Profitability Ratios</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+<a class="flex items-center justify-between p-4 bg-surface-container-lowest hover:bg-secondary-container transition-colors group" href="#">
+<span class="font-manrope font-semibold text-primary">Cash Flow Valuation</span>
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">arrow_forward_ios</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Featured Analysis Card: Bento Style -->
+<section class="mt-16 bg-primary overflow-hidden relative">
+<div class="absolute top-0 right-0 w-1/3 h-full opacity-20 pointer-events-none">
+<div class="h-full w-full bg-gradient-to-l from-primary-container to-transparent"></div>
+</div>
+<div class="p-10 flex flex-col md:flex-row items-center gap-10 relative z-10">
+<div class="flex-1">
+<span class="inline-block bg-tertiary px-3 py-1 mb-4">
+<span class="text-[10px] font-bold uppercase tracking-widest text-tertiary-fixed">Analytical Spotlight</span>
+</span>
+<h3 class="font-manrope text-4xl font-black text-on-primary leading-tight mb-4">Master the Yield Curve.</h3>
+<p class="text-on-primary-container font-body text-lg leading-relaxed max-w-xl">
+                        Explore our new interactive Spot Rate vs. Forward Rate visualization engine. Designed for CFA Level II mastery of term structure theories.
+                    </p>
+<button class="mt-8 px-8 py-3 bg-gradient-to-r from-primary-container to-primary-container/80 text-primary-fixed font-manrope font-bold rounded-lg hover:scale-105 transition-transform">
+                        Launch Visualization
+                    </button>
+</div>
+<div class="w-full md:w-1/3 aspect-square bg-surface-container-lowest/5 backdrop-blur-xl flex items-center justify-center p-8">
+<div class="w-full h-full border border-primary-fixed-dim/20 flex flex-col justify-end p-6 relative overflow-hidden">
+<!-- Abstract Data Visualization Mock -->
+<div class="absolute inset-0 flex items-end px-4 pb-4 gap-2">
+<div class="w-1/5 bg-primary-fixed h-1/4"></div>
+<div class="w-1/5 bg-primary-fixed h-2/5"></div>
+<div class="w-1/5 bg-primary-fixed h-1/2"></div>
+<div class="w-1/5 bg-primary-fixed h-3/5"></div>
+<div class="w-1/5 bg-primary-fixed h-4/5"></div>
+</div>
+<p class="text-[10px] uppercase font-bold text-primary-fixed-dim relative z-10">Forward Curve Projection</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pb-6 pt-3 px-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg shadow-xl shadow-blue-900/5 z-50 md:hidden">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-blue-800 dark:hover:text-blue-200" href="#">
+<span class="material-symbols-outlined mb-1">calculate</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold">Calculator</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-blue-800 dark:hover:text-blue-200" href="#">
+<span class="material-symbols-outlined mb-1">payments</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold">Cash Flow</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-blue-800 dark:hover:text-blue-200" href="#">
+<span class="material-symbols-outlined mb-1">query_stats</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold">Statistics</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 rounded-xl px-3 py-1.5 scale-105 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined mb-1">auto_stories</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold">History</span>
+</a>
+</nav>
+</body></html>

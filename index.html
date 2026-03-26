@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural Ledger - CFA Smart Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <header class="top-app-bar">
+        <div class="branding">
+            <button class="btn-icon">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+            <h1 class="app-title" id="app-title" style="cursor: pointer;">Architectural Ledger</h1>
+        </div>
+        <div class="actions">
+            <button class="btn-icon" id="btn-history">
+                <span class="material-symbols-outlined">history</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Calculator View -->
+    <main class="container view-section active" id="view-calculator" style="display: block; opacity: 1;">
+        <div class="grid-asymmetrical">
+            <!-- Left: Calculator Mechanics -->
+            <section class="calc-section">
+                <!-- Results Hero Area -->
+                <div class="results-hero elevated-card">
+                    <div class="hero-bg-icon">
+                        <span class="material-symbols-outlined">calculate</span>
+                    </div>
+                    <span class="hero-label">Future Value Estimate</span>
+                    <div class="hero-value display-lg">
+                        <span id="calc-result" class="text-primary-fixed">$0.</span><span id="calc-result-decimals" class="decimal-part">00</span>
+                    </div>
+                    <div class="hero-meta">
+                        <div class="meta-chip">
+                            <span class="material-symbols-outlined">trending_up</span>
+                            <span>Compound: 0.0%</span>
+                        </div>
+                        <div class="meta-chip">
+                            <span class="material-symbols-outlined">schedule</span>
+                            <span>Term: 0Y</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TVM Inputs Grid -->
+                <div class="tvm-grid">
+                    <div class="tvm-input-box active-tvm" data-target="n">
+                        <label>N (Periods)</label>
+                        <input type="text" id="tvm-n" value="360" readonly tabindex="-1">
+                    </div>
+                    <div class="tvm-input-box" data-target="iy">
+                        <label>I/Y (Rate)</label>
+                        <input type="text" id="tvm-iy" value="8.5" readonly tabindex="-1">
+                    </div>
+                    <div class="tvm-input-box" data-target="pv">
+                        <label>PV (Present)</label>
+                        <input type="text" id="tvm-pv" value="150,000" readonly tabindex="-1">
+                    </div>
+                    <div class="tvm-input-box" data-target="pmt">
+                        <label>PMT (Payment)</label>
+                        <input type="text" id="tvm-pmt" value="2,500" readonly tabindex="-1">
+                    </div>
+                    <div class="tvm-input-box solve-target" data-target="fv">
+                        <label>FV (Future)</label>
+                        <input type="text" id="tvm-fv" placeholder="Solve" readonly tabindex="-1">
+                    </div>
+                </div>
+
+                <!-- Numpad & Controls Bento -->
+                <div class="numpad-bento">
+                    <div class="numpad-numbers">
+                        <button class="numpad-btn" data-val="7">7</button>
+                        <button class="numpad-btn" data-val="8">8</button>
+                        <button class="numpad-btn" data-val="9">9</button>
+                        <button class="numpad-btn" data-val="4">4</button>
+                        <button class="numpad-btn" data-val="5">5</button>
+                        <button class="numpad-btn" data-val="6">6</button>
+                        <button class="numpad-btn" data-val="1">1</button>
+                        <button class="numpad-btn" data-val="2">2</button>
+                        <button class="numpad-btn" data-val="3">3</button>
+                        <button class="numpad-btn" data-val="0">0</button>
+                        <button class="numpad-btn" data-val=".">.</button>
+                        <button class="numpad-btn" data-val="neg">+/-</button>
+                    </div>
+                    <div class="numpad-ops">
+                        <button class="numpad-btn op-btn" data-op="backspace">
+                            <span class="material-symbols-outlined">backspace</span>
+                        </button>
+                        <button class="numpad-btn op-btn" data-op="clear">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                        <button class="numpad-btn machined-gradient solve-btn" data-op="solve">
+                            <span class="material-symbols-outlined">equal</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Right: Insights Sidebar -->
+            <aside class="insights-section">
+                <!-- Smart Scan Overlay -->
+                <div class="glass-panel scan-card">
+                    <div class="scan-icon machined-gradient">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">scan</span>
+                    </div>
+                    <div class="scan-content">
+                        <h3 class="title-md text-primary">Smart Scan Active</h3>
+                        <p class="body-sm text-secondary">Analyzing your recent PDF bank statement. I've detected a periodic mortgage cash flow that could be optimized.</p>
+                        <button class="btn-text">
+                            View Analysis <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Suggested Calculations -->
+                <section class="suggestions">
+                    <div class="section-header">
+                        <h4>Suggested For You</h4>
+                        <div class="header-line"></div>
+                    </div>
+                    <div class="suggestion-list">
+                        <div class="suggestion-card">
+                            <div class="card-meta text-tertiary">
+                                <span class="material-symbols-outlined">payments</span>
+                                <span class="label-md">Context: Cash Flow</span>
+                            </div>
+                            <h5 class="headline-sm">NPV Analysis</h5>
+                            <p class="body-sm text-secondary">Calculate the Net Present Value for the 12-month series found in 'Statement_Q3.pdf'.</p>
+                        </div>
+                        <div class="suggestion-card">
+                            <div class="card-meta text-primary">
+                                <span class="material-symbols-outlined">trending_down</span>
+                                <span class="label-md">Context: Tax Planning</span>
+                            </div>
+                            <h5 class="headline-sm">Depreciation Schedule</h5>
+                            <p class="body-sm text-secondary">Model MACRS vs. Straight Line for the identified asset acquisition ($45k).</p>
+                        </div>
+                    </div>
+                </section>
+                
+                <div class="gfx-anchor">
+                    <div class="abstract-gfx"></div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- History & Library View -->
+    <main class="container view-section" id="view-history" style="display: none; opacity: 0;">
+        <div class="grid-asymmetrical">
+            <!-- Left: History Ledger -->
+            <section class="history-section">
+                <div class="section-header-large">
+                    <h2 class="display-sm text-primary">Calculation History</h2>
+                    <span class="label-md text-secondary">Q3 FY2024</span>
+                </div>
+
+                <div class="history-list" id="history-container">
+                    <!-- History Item Example -->
+                    <div class="history-item">
+                        <div class="history-header">
+                            <div>
+                                <span class="label-md text-secondary">Fixed Income</span>
+                                <h3 class="headline-sm text-primary">Bond YTM Calculation</h3>
+                            </div>
+                            <span class="body-sm text-secondary">14:22 PM</span>
+                        </div>
+                        <div class="history-params">
+                            <div class="param-box">
+                                <span class="label-md">Face Value</span>
+                                <span class="body-md font-bold">$1,000.00</span>
+                            </div>
+                            <div class="param-box">
+                                <span class="label-md">Coupon</span>
+                                <span class="body-md font-bold">4.5%</span>
+                            </div>
+                            <div class="param-box">
+                                <span class="label-md">Price</span>
+                                <span class="body-md font-bold">$982.40</span>
+                            </div>
+                        </div>
+                        <div class="history-result text-primary-fixed">
+                            <span class="label-md">Yield to Maturity</span>
+                            <span class="headline-md font-bold">4.72%</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: Formulas / Search -->
+            <aside class="library-section">
+                <h2 class="display-sm text-primary" style="margin-bottom: var(--space-6);">Formula Library</h2>
+                
+                <div class="search-box">
+                    <span class="material-symbols-outlined search-icon">search</span>
+                    <input type="text" id="formula-search" placeholder="Search formulas, concepts, or LOS...">
+                </div>
+
+                <div class="library-categories">
+                    <div class="category">
+                        <h4 class="category-title">Quantitative Methods</h4>
+                        <div class="category-items">
+                            <button class="library-item">
+                                <span>Time Value of Money (TVM)</span>
+                                <span class="material-symbols-outlined">arrow_forward_ios</span>
+                            </button>
+                            <button class="library-item">
+                                <span>Probability Distributions</span>
+                                <span class="material-symbols-outlined">arrow_forward_ios</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="./app.js"></script>
+</body>
+</html>

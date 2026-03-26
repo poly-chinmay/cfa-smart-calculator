@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architectural Ledger - CFA Smart Calculator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .machined-gradient {
+            background: linear-gradient(135deg, #001641 0%, #00296b 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#f7f9fb",
+                        "inverse-primary": "#b1c5ff",
+                        "inverse-surface": "#2d3133",
+                        "on-secondary-fixed-variant": "#304a55",
+                        "primary": "#001641",
+                        "surface-dim": "#d8dadc",
+                        "surface-tint": "#405c9f",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#00a4b9",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#cbe7f5",
+                        "on-tertiary-fixed-variant": "#004e59",
+                        "outline-variant": "#c4c6d2",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary-container": "#cbe7f5",
+                        "on-primary-fixed": "#001947",
+                        "outline": "#747781",
+                        "background": "#f7f9fb",
+                        "surface-container-low": "#f2f4f6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#a1efff",
+                        "tertiary": "#001c21",
+                        "primary-fixed-dim": "#b1c5ff",
+                        "on-primary-container": "#7793da",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e0e3e5",
+                        "on-surface-variant": "#444650",
+                        "tertiary-fixed-dim": "#44d8f1",
+                        "secondary": "#48626e",
+                        "surface-container": "#eceef0",
+                        "on-secondary-container": "#4e6874",
+                        "on-surface": "#191c1e",
+                        "tertiary-container": "#00333b",
+                        "secondary-fixed-dim": "#afcbd8",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-fixed-variant": "#264486",
+                        "on-background": "#191c1e",
+                        "primary-fixed": "#dae2ff",
+                        "on-secondary-fixed": "#021f29",
+                        "primary-container": "#00296b",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e6e8ea",
+                        "on-tertiary-fixed": "#001f25",
+                        "surface": "#f7f9fb",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-secondary-container">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-slate-50 dark:bg-slate-900 flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="text-blue-900 dark:text-blue-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-lg active:scale-95 duration-100">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-manrope text-lg tracking-tight font-bold text-blue-900 dark:text-blue-200">Architectural Ledger</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-blue-900 dark:text-blue-200 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors p-2 rounded-lg active:scale-95 duration-100">
+<span class="material-symbols-outlined">history</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 pb-32 grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Calculator Section (Asymmetrical 7/12 split) -->
+<section class="lg:col-span-7 space-y-8">
+<!-- Results Hero Area -->
+<div class="bg-primary-container p-10 rounded-xl flex flex-col justify-end min-h-[220px] relative overflow-hidden">
+<div class="absolute top-0 right-0 p-8 opacity-10">
+<span class="material-symbols-outlined text-[120px] text-white">calculate</span>
+</div>
+<span class="font-label text-primary-fixed text-xs uppercase tracking-[0.2em] mb-2">Future Value Estimate</span>
+<div class="font-headline text-5xl md:text-6xl font-extrabold text-primary-fixed tracking-tight">
+                    $1,245,890.<span class="text-on-primary-container">42</span>
+</div>
+<div class="mt-6 flex items-center gap-4">
+<div class="flex items-center gap-1.5 px-3 py-1 bg-white/10 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-sm text-primary-fixed">trending_up</span>
+<span class="text-[10px] font-bold text-primary-fixed uppercase tracking-wider">Compound: 8.5%</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 bg-white/10 rounded-full border border-white/5">
+<span class="material-symbols-outlined text-sm text-primary-fixed">schedule</span>
+<span class="text-[10px] font-bold text-primary-fixed uppercase tracking-wider">Term: 30Y</span>
+</div>
+</div>
+</div>
+<!-- TVM Inputs Grid -->
+<div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col gap-1 border-b-2 border-outline focus-within:border-primary transition-colors">
+<span class="font-label text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">N (Periods)</span>
+<input class="bg-transparent border-none p-0 text-xl font-headline font-bold text-on-surface focus:ring-0 w-full" type="text" value="360"/>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col gap-1 border-b-2 border-outline focus-within:border-primary transition-colors">
+<span class="font-label text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">I/Y (Rate)</span>
+<input class="bg-transparent border-none p-0 text-xl font-headline font-bold text-on-surface focus:ring-0 w-full" type="text" value="8.5"/>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col gap-1 border-b-2 border-outline focus-within:border-primary transition-colors">
+<span class="font-label text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">PV (Present)</span>
+<input class="bg-transparent border-none p-0 text-xl font-headline font-bold text-on-surface focus:ring-0 w-full" type="text" value="150,000"/>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col gap-1 border-b-2 border-outline focus-within:border-primary transition-colors">
+<span class="font-label text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">PMT (Payment)</span>
+<input class="bg-transparent border-none p-0 text-xl font-headline font-bold text-on-surface focus:ring-0 w-full" type="text" value="2,500"/>
+</div>
+<div class="bg-surface-container-high p-4 rounded-lg flex flex-col gap-1 border-b-2 border-outline focus-within:border-primary transition-colors">
+<span class="font-label text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">FV (Future)</span>
+<input class="bg-transparent border-none p-0 text-xl font-headline font-bold text-primary focus:ring-0 w-full placeholder:text-primary/40" placeholder="Solve" type="text"/>
+</div>
+</div>
+<!-- Numpad & Controls Bento -->
+<div class="grid grid-cols-4 gap-3">
+<!-- Numbers -->
+<div class="col-span-3 grid grid-cols-3 gap-3">
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">7</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">8</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">9</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">4</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">5</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">6</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">1</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">2</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">3</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">0</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">.</button>
+<button class="bg-surface-container-lowest h-16 rounded-lg font-headline text-2xl font-semibold text-on-surface hover:bg-surface-container-highest transition-colors active:scale-95">+/-</button>
+</div>
+<!-- Operators -->
+<div class="flex flex-col gap-3">
+<button class="bg-surface-container-highest h-16 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-dim transition-colors active:scale-95">
+<span class="material-symbols-outlined">backspace</span>
+</button>
+<button class="bg-surface-container-highest h-16 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-dim transition-colors active:scale-95">
+<span class="material-symbols-outlined text-2xl">percent</span>
+</button>
+<button class="bg-surface-container-highest h-16 rounded-lg flex items-center justify-center text-on-surface hover:bg-surface-dim transition-colors active:scale-95">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<button class="machined-gradient h-36 rounded-lg flex items-center justify-center text-white hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-3xl">equal</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Insights Sidebar (Asymmetrical 5/12 split) -->
+<aside class="lg:col-span-5 space-y-10">
+<!-- Smart Scan Overlay/Indicator -->
+<div class="glass-panel border border-outline-variant/20 rounded-2xl p-6 flex items-start gap-4 relative">
+<div class="h-12 w-12 rounded-full machined-gradient flex items-center justify-center text-white shrink-0 shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">scan</span>
+</div>
+<div>
+<h3 class="font-headline font-bold text-lg text-primary tracking-tight">Smart Scan Active</h3>
+<p class="text-secondary text-sm mt-1 leading-relaxed">Analyzing your recent PDF bank statement. I've detected a periodic mortgage cash flow that could be optimized.</p>
+<button class="mt-4 text-primary font-bold text-[10px] uppercase tracking-widest hover:underline flex items-center gap-1">
+                        View Analysis <span class="material-symbols-outlined text-xs">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Suggested Calculations -->
+<section>
+<div class="flex items-baseline justify-between mb-6">
+<h4 class="font-headline font-extrabold text-sm text-on-surface uppercase tracking-widest">Suggested For You</h4>
+<span class="h-[1px] flex-grow mx-4 bg-outline-variant/30"></span>
+</div>
+<div class="space-y-4">
+<!-- Suggestion Card 1 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high transition-all p-5 rounded-xl cursor-pointer group">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-on-tertiary-container">payments</span>
+<span class="font-label text-[10px] font-bold text-on-tertiary-container uppercase tracking-widest">Context: Cash Flow</span>
+</div>
+<h5 class="font-headline font-bold text-on-surface mb-1 group-hover:text-primary">NPV Analysis</h5>
+<p class="text-secondary text-xs leading-relaxed">Calculate the Net Present Value for the 12-month series found in 'Statement_Q3.pdf'.</p>
+</div>
+<!-- Suggestion Card 2 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high transition-all p-5 rounded-xl cursor-pointer group">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-on-primary-fixed-variant">trending_down</span>
+<span class="font-label text-[10px] font-bold text-on-primary-fixed-variant uppercase tracking-widest">Context: Tax Planning</span>
+</div>
+<h5 class="font-headline font-bold text-on-surface mb-1 group-hover:text-primary">Depreciation Schedule</h5>
+<p class="text-secondary text-xs leading-relaxed">Model MACRS vs. Straight Line for the identified asset acquisition ($45k).</p>
+</div>
+<!-- Suggestion Card 3 -->
+<div class="bg-surface-container-low hover:bg-surface-container-high transition-all p-5 rounded-xl cursor-pointer group">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-secondary">confirmation_number</span>
+<span class="font-label text-[10px] font-bold text-secondary uppercase tracking-widest">Context: Market Rate</span>
+</div>
+<h5 class="font-headline font-bold text-on-surface mb-1 group-hover:text-primary">Bond Yield to Maturity</h5>
+<p class="text-secondary text-xs leading-relaxed">Adjust your I/Y rate to current 10-Year Treasury Benchmarks (4.2%).</p>
+</div>
+</div>
+</section>
+<!-- Mini Graphic Anchor -->
+<div class="bg-slate-200/40 rounded-xl p-1 overflow-hidden">
+<img class="w-full h-32 object-cover rounded-lg opacity-80 grayscale hover:grayscale-0 transition-all duration-700" data-alt="Abstract architectural visualization of financial data points floating over a minimalist concrete structure in soft morning light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYgpFUoMYT29ouFFwFU5GfD6LVq8jQhXVuYVpGCaxnfQaKuHNV6gWSVdFfVMaMGPz2EMlwJ5V-UYUA0UZ_lHcUffz-m3gdJC96gijg7MNKK_XpM-Z1wnOuXJMF11r8K6LdTGhQ-oVWfOMJQEQ8QHmR-H0moPKVzD2dtuUo6aODgop35aqE2tsZ_f61n3iO4acDL2lbTcdndJovCpeAzS4nvkT2PfdUFSqehBXZDE8XrGaaK8E2ooUqm2dwpqJU5RDnQgZbNQc3r9E"/>
+</div>
+</aside>
+</main>
+<!-- Floating Action Button (FAB) - Highly Contextual -->
+<button class="fixed bottom-32 right-8 h-16 w-16 machined-gradient rounded-full flex items-center justify-center text-white shadow-2xl shadow-primary/40 active:scale-90 transition-transform md:bottom-12">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center pb-6 pt-3 px-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg shadow-xl shadow-blue-900/5 z-50 border-t border-slate-200 dark:border-slate-800">
+<div class="flex flex-col items-center justify-center bg-blue-100 dark:bg-blue-900/40 text-blue-900 dark:text-blue-100 rounded-xl px-4 py-1.5 transition-transform duration-200 scale-105">
+<span class="material-symbols-outlined">calculate</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold mt-1">Calculator</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-blue-800 dark:hover:text-blue-200">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold mt-1">Cash Flow</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-blue-800 dark:hover:text-blue-200">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold mt-1">Statistics</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1.5 hover:text-blue-800 dark:hover:text-blue-200">
+<span class="material-symbols-outlined">auto_stories</span>
+<span class="font-inter text-[10px] uppercase tracking-widest font-semibold mt-1">History</span>
+</div>
+</nav>
+</body></html>
